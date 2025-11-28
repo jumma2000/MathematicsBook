@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب الرياضيات الممتع</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --success-color: #27ae60;
+            --bg-color: #fdfbf7; /* لون ورقي كريمي */
+            --header-bg: #34495e;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ecf0f1;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        /* حاوية الكتاب لمحاكاة شكل الصفحة */
+        .book-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 90vh;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* الغلاف */
+        .cover-page {
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .cover-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid white;
+            padding-bottom: 10px;
+        }
+
+        .cover-info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            width: 80%;
+        }
+
+        .cover-info p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        /* التنقل (الفهرس) */
+        .navigation {
+            background-color: var(--header-bg);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+            font-size: 1em;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* صفحات المحتوى */
+        .page-content {
+            padding: 40px;
+            display: none; /* مخفي افتراضياً */
+            animation: fadeIn 0.5s;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-right: 5px solid var(--accent-color);
+            padding-right: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* تنسيق التمارين */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .math-problem {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .input-answer {
+            width: 60px;
+            font-size: 1em;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            margin-top: 10px;
+            padding: 5px;
+        }
+
+        .problem-text {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* الأزرار */
+        .action-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px 5px;
+            display: inline-block;
+        }
+
+        .refresh-btn {
+            background-color: #e74c3c;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+
+        .correct { color: var(--success-color); }
+        .incorrect { color: #c0392b; }
+
+        /* المسائل اللفظية */
+        .word-problem-card {
+            background: #fff8e1;
+            border-right: 4px solid #f1c40f;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        /* الفواصل */
+        .separator {
+            height: 2px;
+            background: repeating-linear-gradient(
+                to right,
+                var(--accent-color) 0,
+                var(--accent-color) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            margin: 40px 0;
+        }
+
+        /* التذييل */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #eee;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+
+        /* للتجاوب مع الجوال */
+        @media (max-width: 600px) {
+            .cover-title { font-size: 2em; }
+            .nav-btn { width: 100%; margin: 2px 0; }
+            .page-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="book-container">
+    
+    <!-- شريط التنقل (الفهرس) -->
+    <div class="navigation" id="navbar">
+        <button class="nav-btn active" onclick="showPage('cover')">الرئيسية</button>
+        <button class="nav-btn" onclick="showPage('intro')">المقدمة</button>
+        <button class="nav-btn" onclick="showPage('addition')">تمارين الجمع</button>
+        <button class="nav-btn" onclick="showPage('subtraction')">تمارين الطرح</button>
+        <button class="nav-btn" onclick="showPage('word-problems')">مسائل لفظية</button>
+        <button class="nav-btn" onclick="showPage('problem-solving')">حل المشكلات</button>
+    </div>
+
+    <!-- صفحة الغلاف -->
+    <div id="cover" class="page-content active" style="padding: 0;">
+        <div class="cover-page">
+            <h1 class="cover-title">عالم الرياضيات الذكي</h1>
+            <div style="font-size: 50px;">🧮 ➕ ➖</div>
+            <div class="cover-info">
+                <h3>تصميم وإعداد</h3>
+                <p><strong>المصمم:</strong> جمعة علي عبد الرحمن</p>
+                <p>واتساب: <span dir="ltr">0191313949</span></p>
+                <hr style="border-color: rgba(255,255,255,0.3);">
+                <h3>تحت إشراف</h3>
+                <p><strong>الأبلة:</strong> خديجة</p>
+                <p>هاتف: <span dir="ltr">092354770</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- المقدمة -->
+    <div id="intro" class="page-content">
+        <h2>مقدمة الكتاب</h2>
+        <h5>للفئة العمرية: 5–8 سنوات</h5>
+        <p style="font-size: 1.2em; line-height: 1.8;">
+            أهلاً بكم يا أبطال المستقبل في كتابكم التفاعلي الجديد. هذا الكتاب ليس مجرد ورق، بل هو أداة ذكية صُممت خصيصاً لكم لتنمية مهاراتكم في الرياضيات.
+        </p>
+        <p style="font-size: 1.2em; line-height: 1.8;">
+            يحتوي هذا الكتاب على تمارين لا تنتهي في الجمع والطرح، بالإضافة إلى مسائل تتحدى ذكاءكم. تم تصميمه ليكون صديقكم الدائم، يمكنكم استخدامه في أي وقت ومن أي مكان.
+        </p>
+        <div class="separator"></div>
+        <p style="text-align: center;"><strong>نتمنى لكم رحلة ممتعة في عالم الأرقام!</strong></p>
+    </div>
+
+    <!-- قسم الجمع -->
+    <div id="addition" class="page-content">
+        <h2>عمليات الجمع (المستوى 1)</h2>
+        <p>قم بحل المسائل التالية، واضغط على "تحقق من الإجابة".</p>
+        
+        <div id="addition-container" class="exercise-grid">
+            <!-- سيتم توليد الأسئلة هنا بواسطة الجافاسكربت -->
+        </div>
+
+        <div style="text-align: center;">
+            <button class="action-btn" onclick="checkAnswers('addition')">✅ تحقق من إجابتي</button>
+            <button class="action-btn refresh-btn" onclick="generateMathProblems('addition', '+')">🔄 تمارين جديدة</button>
+        </div>
+    </div>
+
+    <!-- قسم الطرح -->
+    <div id="subtraction" class="page-content">
+        <h2>عمليات الطرح (المستوى 1)</h2>
+        <p>ركز جيداً وقم بحل مسائل الطرح التالية:</p>
+        
+        <div id="subtraction-container" class="exercise-grid">
+            <!-- سيتم توليد الأسئلة هنا -->
+        </div>
+
+        <div style="text-align: center;">
+            <button class="action-btn" onclick="checkAnswers('subtraction')">✅ تحقق من إجابتي</button>
+            <button class="action-btn refresh-btn" onclick="generateMathProblems('subtraction', '-')">🔄 تمارين جديدة</button>
+        </div>
+    </div>
+
+    <!-- مسائل لفظية -->
+    <div id="word-problems" class="page-content">
+        <h2>تدريبات المسائل اللفظية</h2>
+        
+        <div class="word-problem-card">
+            <p><strong>سؤال 1:</strong> اشترى أحمد 5 تفاحات، واشترت أخته مريم 4 تفاحات أخرى. كم عدد التفاحات معهما معاً؟</p>
+            <input type="number" class="input-answer" id="wp1"> تفاحات
+            <div id="wp1-msg" class="feedback-msg"></div>
+        </div>
+
+        <div class="word-problem-card">
+            <p><strong>سؤال 2:</strong> كان في الحافلة 10 ركاب، نزل منهم 3 ركاب في المحطة الأولى. كم راكباً بقي في الحافلة؟</p>
+            <input type="number" class="input-answer" id="wp2"> ركاب
+            <div id="wp2-msg" class="feedback-msg"></div>
+        </div>
+
+        <div class="word-problem-card">
+            <p><strong>سؤال 3:</strong> لدى سعاد 15 قلم تلوين، أعطت صديقتها 5 أقلام. كم قلماً بقي مع سعاد؟</p>
+            <input type="number" class="input-answer" id="wp3"> أقلام
+            <div id="wp3-msg" class="feedback-msg"></div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="action-btn" onclick="checkWordProblems()">✅ تحقق من الإجابات</button>
+        </div>
+    </div>
+
+    <!-- حل المشكلات -->
+    <div id="problem-solving" class="page-content">
+        <h2>مهارات حل المشكلات</h2>
+        <p>فكر بذكاء لاكتشاف الرقم المفقود!</p>
+
+        <div class="exercise-grid">
+            <div class="math-problem">
+                <span class="problem-text">5 + ؟ = 9</span>
+                <input type="number" class="input-answer" data-correct="4">
+                <div class="feedback-msg"></div>
+            </div>
+            <div class="math-problem">
+                <span class="problem-text">؟ - 3 = 7</span>
+                <input type="number" class="input-answer" data-correct="10">
+                <div class="feedback-msg"></div>
+            </div>
+            <div class="math-problem">
+                <span class="problem-text">10 - ؟ = 4</span>
+                <input type="number" class="input-answer" data-correct="6">
+                <div class="feedback-msg"></div>
+            </div>
+             <div class="math-problem">
+                <span class="problem-text">6 + 6 = ؟</span>
+                <input type="number" class="input-answer" data-correct="12">
+                <div class="feedback-msg"></div>
+            </div>
+        </div>
+        
+        <div class="separator"></div>
+        
+        <div style="text-align: center;">
+            <button class="action-btn" onclick="checkLogicProblems()">✅ تحقق من الحلول</button>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <div class="footer">
+        <p>جميع الحقوق محفوظة © 2024 - مدرسة المستقبل</p>
+        <p>تصميم: جمعة علي عبد الرحمن | إشراف: الأبلة خديجة</p>
+    </div>
+
+</div>
+
+<script>
+    // التنقل بين الصفحات
+    function showPage(pageId) {
+        // إخفاء كل الصفحات
+        document.querySelectorAll('.page-content').forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        // إظهار الصفحة المطلوبة
+        document.getElementById(pageId).classList.add('active');
+
+        // تحديث حالة الأزرار
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // تمييز الزر النشط (تقريبي بناءً على ترتيب الأزرار)
+        // يمكن تحسينها بربط الزر بالمعرف
+    }
+
+    // توليد أرقام عشوائية
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // إنشاء مسائل رياضية (جمع أو طرح)
+    function generateMathProblems(containerId, operation) {
+        const container = document.getElementById(containerId + '-container');
+        container.innerHTML = ''; // مسح القديم
+
+        for (let i = 0; i < 8; i++) { // إنشاء 8 مسائل في كل مرة
+            let num1 = getRandomInt(1, 20);
+            let num2 = getRandomInt(1, 20);
+            let correctAnswer;
+            
+            // التأكد من أن الرقم الأول أكبر في الطرح لتجنب السالب للأطفال
+            if (operation === '-') {
+                if (num1 < num2) {
+                    [num1, num2] = [num2, num1]; // تبديل الأرقام
+                }
+                correctAnswer = num1 - num2;
+            } else {
+                correctAnswer = num1 + num2;
+            }
+
+            const div = document.createElement('div');
+            div.className = 'math-problem';
+            div.innerHTML = `
+                <span class="problem-text">${num1} ${operation} ${num2} = </span>
+                <input type="number" class="input-answer" data-correct="${correctAnswer}">
+                <div class="feedback-msg"></div>
+            `;
+            container.appendChild(div);
+        }
+    }
+
+    // التحقق من إجابات الجمع والطرح
+    function checkAnswers(type) {
+        const container = document.getElementById(type + '-container');
+        const inputs = container.querySelectorAll('input');
+        
+        inputs.forEach(input => {
+            const userAnswer = parseInt(input.value);
+            const correctAnswer = parseInt(input.getAttribute('data-correct'));
+            const feedback = input.nextElementSibling;
+
+            if (isNaN(userAnswer)) {
+                feedback.textContent = "اكتب رقماً";
+                feedback.className = "feedback-msg";
+            } else if (userAnswer === correctAnswer) {
+                feedback.textContent = "أحسنت! ⭐";
+                feedback.className = "feedback-msg correct";
+                input.style.borderColor = "#27ae60";
+            } else {
+                feedback.textContent = "حاول مرة أخرى";
+                feedback.className = "feedback-msg incorrect";
+                input.style.borderColor = "#c0392b";
+            }
+        });
+    }
+
+    // التحقق من المسائل اللفظية
+    function checkWordProblems() {
+        const answers = {
+            'wp1': 9,
+            'wp2': 7,
+            'wp3': 10
+        };
+
+        for (const [id, correct] of Object.entries(answers)) {
+            const input = document.getElementById(id);
+            const feedback = document.getElementById(id + '-msg');
+            const val = parseInt(input.value);
+
+            if (val === correct) {
+                feedback.textContent = "ممتاز! إجابة صحيحة ✅";
+                feedback.className = "feedback-msg correct";
+            } else {
+                feedback.textContent = "خطأ، فكر مجدداً ❌";
+                feedback.className = "feedback-msg incorrect";
+            }
+        }
+    }
+
+    // التحقق من حل المشكلات
+    function checkLogicProblems() {
+        const container = document.getElementById('problem-solving');
+        const inputs = container.querySelectorAll('input');
+        
+        inputs.forEach(input => {
+            const userAnswer = parseInt(input.value);
+            const correctAnswer = parseInt(input.getAttribute('data-correct'));
+            const feedback = input.nextElementSibling;
+
+            if (userAnswer === correctAnswer) {
+                feedback.textContent = "رائع! ✅";
+                feedback.className = "feedback-msg correct";
+            } else {
+                feedback.textContent = "❌";
+                feedback.className = "feedback-msg incorrect";
+            }
+        });
+    }
+
+    // تشغيل التوليد الأولي عند تحميل الصفحة
+    window.onload = function() {
+        generateMathProblems('addition', '+');
+        generateMathProblems('subtraction', '-');
+    };
+
+</script>
+
+</body>
+</html>
